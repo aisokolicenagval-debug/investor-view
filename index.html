@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fjpf0LddSpEBkxcMfXYn/6yNt9NUEsU0nJh52pPEaw4='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Закрытая презентация</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:#211d19;background:#f8f4ed;font:400 1rem/1.6 system-ui,sans-serif}
+    main{width:min(100%,36rem);padding:clamp(28px,6vw,65px);background:#fff;border-top:1px solid #a48a72}
+    h1{margin:0;font:400 clamp(2.2rem,7vw,3.8rem)/1.02 system-ui,sans-serif;letter-spacing:-.055em}
+    p{margin:17px 0 25px;color:#62584f}
+    form{display:grid;gap:12px}
+    input,button{min-height:48px;padding:10px 14px;font:inherit;border:1px solid #a48a72;border-radius:0}
+    input{width:100%;background:#fff;color:#211d19}
+    button{background:#211d19;color:#fff;cursor:pointer}
+    button:disabled{opacity:.68;cursor:progress}
+    :focus-visible{outline:2px solid #a36952;outline-offset:3px}
+    #status:empty{display:none}
+    #status{margin:8px 0 0}
+  </style>
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Закрытая презентация</h1>
+    <p>Введите код, полученный с приглашением.</p>
+    <form>
+      <label for="access-code">Код доступа</label>
+      <input id="access-code" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+      <button type="submit">Открыть презентацию</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+</body>
+</html>
