@@ -4,6 +4,7 @@ const form = document.querySelector('form');
 const input = document.getElementById('access-code');
 const status = document.getElementById('status');
 const submit = form.querySelector('button');
+const catalogId = new URL(import.meta.url).searchParams.get('catalog') || 'catalog';
 
 async function openPacket(key, id) {
   const response = await fetch(`./sealed/${id}.bin`, { credentials: 'omit' });
@@ -104,7 +105,7 @@ form.addEventListener('submit', async event => {
     const bytes = Uint8Array.from(atob(base64), character => character.charCodeAt(0));
     const key = await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['decrypt']);
     bytes.fill(0);
-    const manifest = JSON.parse(decoder.decode(await openPacket(key, 'catalog')));
+    const manifest = JSON.parse(decoder.decode(await openPacket(key, catalogId)));
     const html = decoder.decode(await openPacket(key, manifest.presentation.id));
     input.value = '';
     showPresentation(html, key, manifest.documents);
