@@ -2,32 +2,33 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZZO+UQB365mJoaqXMwiW15TGA5WMSzkzAM9NQu6goxI='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:; font-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-v4q7MdumkxNxwSt8cge7M9zdlywt2lvMjz/AP0YURJk='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:; font-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
   <title>Закрытая презентация</title>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:#211d19;background:#f8f4ed;font:400 1rem/1.6 system-ui,sans-serif}
-    main{width:min(100%,36rem);padding:clamp(28px,6vw,65px);background:#fff;border-top:1px solid #a48a72}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:#090909;background:#0b0b0b;font:400 1rem/1.6 system-ui,sans-serif}
+    main{width:min(100%,36rem);padding:clamp(28px,6vw,65px);background:#fff;border-top:4px solid #c1a694}
     h1{margin:0;font:400 clamp(2.2rem,7vw,3.8rem)/1.02 system-ui,sans-serif;letter-spacing:-.055em}
     p{margin:17px 0 25px;color:#62584f}
     form{display:grid;gap:12px}
-    input,button{min-height:48px;padding:10px 14px;font:inherit;border:1px solid #a48a72;border-radius:0}
-    input{width:100%;background:#fff;color:#211d19}
-    button{background:#211d19;color:#fff;cursor:pointer}
+    input,button{min-height:48px;padding:10px 14px;font:inherit;border:1px solid #c1a694;border-radius:0}
+    input{width:100%;background:#fff;color:#090909}
+    button{background:#090909;color:#fff;cursor:pointer}
     button:disabled{opacity:.68;cursor:progress}
     :focus-visible{outline:2px solid #a36952;outline-offset:3px}
     #status:empty{display:none}
     #status{margin:8px 0 0}
   </style>
-  <script type="module" src="./viewer.js?catalog=catalog-23129b50aba930838d27960af2a1e54a"></script>
+  <script type="module" src="./viewer.js?catalog=catalog-2ca00659314ea7047cc30830a4a17ba8"></script>
 </head>
 <body>
   <main>
-    <h1>Закрытая презентация</h1>
-    <p>Введите код, полученный с приглашением.</p>
+    <h1>Maison de Gopnique</h1>
+    <p>Бренд-платформа и Capsule 01. Введите код из приглашения.</p>
     <form>
       <label for="access-code">Код доступа</label>
       <input id="access-code" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>

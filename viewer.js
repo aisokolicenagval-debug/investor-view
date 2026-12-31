@@ -39,7 +39,7 @@ function showPresentation(html, key, files) {
 
   async function followDocument(event) {
     const link = event.target.closest('a');
-    const path = link?.getAttribute('href');
+    const [path, fragment] = (link?.getAttribute('href') || '').split('#');
     if (!Object.hasOwn(files, path)) return;
     event.preventDefault();
     if (loading.has(link)) return;
@@ -61,7 +61,7 @@ function showPresentation(html, key, files) {
         const content = await openPacket(key, file.id);
         opened.set(path, URL.createObjectURL(new Blob([content], { type: file.mime })));
       }
-      const url = opened.get(path);
+      const url = opened.get(path) + (fragment ? "#" + fragment : "");
       link.href = url;
       if (popup && !popup.closed) {
         popup.location.replace(url);
