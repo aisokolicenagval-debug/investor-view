@@ -36,9 +36,39 @@ function showPresentation(html, key, files) {
 
   const loading = new WeakSet();
   const opened = new Map();
+  window.mdgFilmURL = async path => {
+    const file = files[path];
+    if (!file || file.mime !== 'video/mp4') throw new Error('Нет видео');
+    if (!opened.has(path)) {
+      const content = await openPacket(key, file.id);
+      opened.set(path, URL.createObjectURL(new Blob([content], { type: file.mime })));
+    }
+    return opened.get(path);
+  };
+
+  const views = new Map();
+  window.mdgArchiveURL = async path => {
+    const file = files[path];
+    if (file?.mime === 'video/mp4') return window.mdgFilmURL(path);
+    if (file?.mime !== 'image/webp') throw new Error('Нет изображения');
+    if (!views.has(path)) {
+      const content = await openPacket(key, file.id);
+      if (!views.has(path)) views.set(path, URL.createObjectURL(new Blob([content], {type: file.mime})));
+    }
+    const url = views.get(path);
+    views.delete(path);
+    views.set(path, url);
+    if (views.size > 12) {
+      const first = views.keys().next().value;
+      URL.revokeObjectURL(views.get(first));
+      views.delete(first);
+    }
+    return url;
+  };
 
   async function followDocument(event) {
     const link = event.target.closest('a');
+    if (link?.matches('.film,.frame') && event.type === 'click') return;
     const [path, fragment] = (link?.getAttribute('href') || '').split('#');
     if (!Object.hasOwn(files, path)) return;
     event.preventDefault();
